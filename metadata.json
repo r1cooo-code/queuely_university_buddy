@@ -1,0 +1,6 @@
+{
+  "name": "Queuely | University Registrar Buddy",
+  "description": "Game-inspired University Registrar Assistant portal with an AI voice assistant, real-time office availability, student & personnel portals, and security notifications.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

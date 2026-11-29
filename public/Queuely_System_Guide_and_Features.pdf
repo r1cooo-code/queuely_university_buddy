@@ -1,0 +1,501 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 7 0 R 9 0 R 11 0 R 13 0 R ] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 7654 >>
+stream
+0.059 0.102 0.200 rg
+46.00 614.00 520.00 136.00 re f
+0.957 0.467 0.129 rg
+46.00 744.00 520.00 6.00 re f
+0.090 0.275 0.635 rg
+66.00 718.00 168.00 16.00 re f
+BT /F2 7.80 Tf 1.000 1.000 1.000 rg 1 0 0 1 73.00 723.00 Tm (OFFICIAL SYSTEM DOCUMENTATION) Tj ET
+BT /F2 21.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 66.00 690.00 Tm (Queuely | University Registrar Buddy) Tj ET
+BT /F1 10.50 Tf 0.820 0.890 1.000 rg 1 0 0 1 66.00 669.00 Tm (Complete Features Manual, Where to Use Every Module, Setup & Sharing Guide) Tj ET
+0.240 0.340 0.560 RG 0.70 w 66.00 652.00 m 546.00 652.00 l S
+BT /F1 8.50 Tf 0.850 0.900 0.980 rg 1 0 0 1 66.00 634.00 Tm (Stack: React 19 + TypeScript + Tailwind v4 + Express + Gemini AI + Nodemailer) Tj ET
+BT /F1 8.50 Tf 1.000 0.780 0.550 rg 1 0 0 1 66.00 623.00 Tm (Modes: Full-Stack Server \(Port 3000\) & Standalone VS Code Live Server HTML) Tj ET
+0.957 0.467 0.129 rg
+46.00 574.00 28.00 18.00 re f
+BT /F2 9.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 55.73 579.00 Tm (01) Tj ET
+BT /F2 13.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 82.00 578.00 Tm (System Overview & Dual Editions) Tj ET
+0.090 0.275 0.635 RG 1.10 w 46.00 568.00 m 566.00 568.00 l S
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 546.40 Tm (Queuely | University Registrar Buddy is a full-stack, game-inspired University Registrar Assistant platform built to reduce) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 532.77 Tm (counter congestion, clarify academic document requirements, display real-time office and window availability, and guide) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 519.14 Tm (students through an interactive AI voice and text buddy.) Tj ET
+0.925 0.953 1.000 rg
+0.820 0.850 0.890 RG 0.60 w
+46.00 414.10 520.00 97.00 re B
+0.090 0.275 0.635 rg
+46.00 414.10 4.00 97.00 re f
+BT /F2 9.80 Tf 0.090 0.275 0.635 rg 1 0 0 1 60.00 495.10 Tm (Two Supported Editions Included in This Project) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 480.10 Tm (1\) Full-Stack Production Portal \(npm run dev / npm start\): Runs React 19 + Express 4 on port 3000 with persistent JSON) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 467.10 Tm (storage \(data/queuely-db.json\), password hashing, strict Student vs. Personnel RBAC, Gemini AI voice/chat endpoints,) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 454.10 Tm (and Nodemailer login confirmation emails. 2\) Standalone HTML Edition) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 441.10 Tm (\(public/assets/aistudio/Queuely_Complete_Frontend__1__fb4270f7.html\): Self-contained frontend file that runs directly) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 428.10 Tm (with VS Code Live Server using Demo Mode and browser Web Speech API.) Tj ET
+0.090 0.275 0.635 rg
+46.00 382.10 520.00 22.00 re f
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.00 389.10 Tm (Layer) Tj ET
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 147.00 389.10 Tm (Technology / File) Tj ET
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 342.00 389.10 Tm (Purpose) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 350.70 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 369.10 Tm (Frontend UI) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 147.00 369.10 Tm (React 19, TypeScript, Tailwind CSS v4) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 369.10 Tm (Responsive game-grid dashboards, accessibility modes,) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 357.90 Tm (EN/FIL i18n.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 319.30 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 337.70 Tm (Backend API) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 147.00 337.70 Tm (Node.js, Express 4, tsx \(server.ts\)) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 337.70 Tm (Auth, RBAC, office status engine, request queue, AI proxy,) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 326.50 Tm (Vite middleware.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 287.90 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 306.30 Tm (Security) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 147.00 306.30 Tm (server/security.ts \(scrypt + HMAC-SHA256\)) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 306.30 Tm (Timing-safe password verification, signed Bearer tokens,) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 295.10 Tm (device fingerprinting.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 256.50 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 274.90 Tm (AI Buddy) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 147.00 274.90 Tm (server/ai.ts \(@google/genai SDK\)) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 274.90 Tm (Gemini chat, TTS audio synthesis, audio transcription +) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 263.70 Tm (Demo fallback.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 225.10 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 243.50 Tm (Email Service) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 147.00 243.50 Tm (server/mailer.ts \(Nodemailer\)) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 243.50 Tm (Personnel login security emails, new-device alerts, 6-digit) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 232.30 Tm (password resets.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 193.70 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 212.10 Tm (Persistence) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 147.00 212.10 Tm (server/store.ts \(data/queuely-db.json\)) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 212.10 Tm (Atomic file writes storing users, requests, schedules,) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 342.00 200.90 Tm (FAQs, and audit logs.) Tj ET
+0.957 0.467 0.129 rg
+46.00 159.70 28.00 18.00 re f
+BT /F2 9.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.31 164.70 Tm (02) Tj ET
+BT /F2 13.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 82.00 163.70 Tm (Complete Features: Student & Public Portal) Tj ET
+0.090 0.275 0.635 RG 1.10 w 46.00 153.70 m 566.00 153.70 l S
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 132.10 Tm (Students register and sign in strictly through the Student Portal tab. Once authenticated, the portal provides 10 dedicated) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 118.47 Tm (sidebar views, a live search bar, quick theme/language toggles, and an AI shortcut button.) Tj ET
+0.957 0.467 0.129 rg
+54.00 103.04 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 101.04 Tm (Intro Experience & Mascot:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 188.99 101.04 Tm (Animated onboarding screen featuring the custom Queuely Mascot, live capability) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 87.88 Tm (highlights, and 'START YOUR JOURNEY' entry button.) Tj ET
+0.957 0.467 0.129 rg
+54.00 74.22 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 72.22 Tm (Strict Student Authentication:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 199.65 72.22 Tm (Dedicated Student sign-in and self-registration \(Student ID, full name, email, program,) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 59.06 Tm (year level, password\) plus 6-digit forgot-password reset flow.) Tj ET
+0.820 0.850 0.890 RG 0.65 w 46.00 34.00 m 566.00 34.00 l S
+BT /F1 8.00 Tf 0.380 0.440 0.520 rg 1 0 0 1 46.00 21.00 Tm (Queuely | University Registrar Buddy -- Complete System Guide) Tj ET
+BT /F2 8.00 Tf 0.090 0.275 0.635 rg 1 0 0 1 525.34 21.00 Tm (Page 1 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 9633 >>
+stream
+BT /F2 8.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 46.00 762.00 Tm (Queuely | University Registrar Buddy) Tj ET
+BT /F1 8.50 Tf 0.380 0.440 0.520 rg 1 0 0 1 487.29 762.00 Tm (02. Student Features) Tj ET
+0.820 0.850 0.890 RG 0.70 w 46.00 756.00 m 566.00 756.00 l S
+0.957 0.467 0.129 rg
+54.00 728.60 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 726.60 Tm (Student Dashboard Overview:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 204.78 726.60 Tm (Displays live Registrar Office status \(OPEN / BUSY / ON BREAK / CLOSED\), active) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 713.44 Tm (counter/staff count, personal document requests tracker, and 6 Exploration Quests/Badges.) Tj ET
+0.957 0.467 0.129 rg
+54.00 699.78 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 697.78 Tm (AI Voice & Chat Buddy:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 172.79 697.78 Tm (Conversational registrar assistant supporting typed chat, microphone recording/transcription) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 684.62 Tm (\(Gemini + Web Speech fallback\), spoken audio replies \(TTS\), quick prompt chips, and bilingual English/Filipino) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 671.46 Tm (responses. Clearly indicates Live Gemini AI vs. Demo Mode.) Tj ET
+0.957 0.467 0.129 rg
+54.00 657.80 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 655.80 Tm (Employee Directory:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 161.93 655.80 Tm (Filterable cards by department \(Records, Enrollment, Evaluation, Administration\) and search bar,) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 642.64 Tm (showing each officer's live status, window number, email, and click-to-inspect profile modal.) Tj ET
+0.957 0.467 0.129 rg
+54.00 628.98 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 626.98 Tm (Employee Availability Table:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 198.54 626.98 Tm (Dedicated real-time table view listing all registrar windows, assigned officers, working) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 613.82 Tm (hours, department, and current status badges \(Available, Busy, On Break, Offline\).) Tj ET
+0.957 0.467 0.129 rg
+54.00 600.16 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 598.16 Tm (Office Hours & Schedule:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 181.54 598.16 Tm (Weekly operating schedule slots \(Morning Processing, Lunch Break Cut-off, Afternoon) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 585.00 Tm (Services, Saturday Inquiries\) synchronized with automatic office status detection.) Tj ET
+0.957 0.467 0.129 rg
+54.00 571.34 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 569.34 Tm (Document Request Guide & Tracker:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 233.14 569.34 Tm (Interactive catalog of registrar documents \(TOR, Diploma, Certificate of) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 556.18 Tm (Enrollment, Honorable Dismissal, Good Moral\) with fees, processing times, and required steps, paired with a live) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 543.02 Tm (submission form and status tracker.) Tj ET
+0.957 0.467 0.129 rg
+54.00 529.36 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 527.36 Tm (Interactive University Calendar:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 210.31 527.36 Tm (Monthly calendar grid highlighting holidays, enrollment periods, academic deadlines,) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 514.20 Tm (and registrar schedule notes.) Tj ET
+0.957 0.467 0.129 rg
+54.00 500.54 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 498.54 Tm (Smart FAQs & Announcements:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 210.81 498.54 Tm (Searchable category-filtered FAQ accordion and tagged official announcements) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 485.38 Tm (\(Important, Reminder, Information, Schedule Alert\) published by personnel.) Tj ET
+0.957 0.467 0.129 rg
+54.00 471.72 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 469.72 Tm (Feedback, Global Search & Notifications:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 253.16 469.72 Tm (5-star feedback submission form, top-bar instant search across) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 456.56 Tm (staff/FAQs/documents/announcements/schedules, and Notification Center bell \(mark read / clear all\).) Tj ET
+0.957 0.467 0.129 rg
+54.00 442.90 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 440.90 Tm (Accessibility & Bilingual Switcher:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 223.99 440.90 Tm (Settings & top-bar controls for Dark/Light Mode, English/Filipino \(EN/FIL\), Text) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 427.74 Tm (Scaling \(A- / A / A+\), Atkinson Hyperlegible readable font, and High Contrast mode.) Tj ET
+0.957 0.467 0.129 rg
+46.00 397.48 28.00 18.00 re f
+BT /F2 9.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.31 402.48 Tm (03) Tj ET
+BT /F2 13.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 82.00 401.48 Tm (Complete Features: Personnel & Admin Console) Tj ET
+0.090 0.275 0.635 RG 1.10 w 46.00 391.48 m 566.00 391.48 l S
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 369.88 Tm (The Personnel Portal is strictly separated from the Student Portal. Student credentials cannot log in to the Personnel) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 356.25 Tm (Portal, and every personnel endpoint verifies both a valid Bearer token and user role.) Tj ET
+0.957 0.467 0.129 rg
+54.00 340.82 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 338.82 Tm (First-Time Admin Bootstrap:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 196.93 338.82 Tm (On a fresh installation, the Personnel Portal displays a one-time Registrar Administrator) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 325.66 Tm (setup form \(or accepts ADMIN_PASSCODE from .env\) so no default passwords are left hardcoded.) Tj ET
+0.957 0.467 0.129 rg
+54.00 312.00 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 310.00 Tm (Role-Based Access Control \(RBAC\):) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 232.34 310.00 Tm (Three personnel tiers: Staff \(office status, own window status, requests,) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 296.84 Tm (announcements/FAQs/calendar\), Supervisor \(all staff controls + employee directory CRUD, inquiry transcripts,) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 283.68 Tm (security/audit logs\), and Admin \(full access + provisioning new staff/supervisor/admin accounts\).) Tj ET
+0.957 0.467 0.129 rg
+54.00 270.02 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 268.02 Tm (Office Operations Tab:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 172.19 268.02 Tm (Toggle between Automatic Schedule mode and Manual Override \(OPEN, BUSY, ON BREAK,) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 254.86 Tm (CLOSED\) with a custom status reason, plus live window/status dropdowns for every employee.) Tj ET
+0.957 0.467 0.129 rg
+54.00 241.20 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 239.20 Tm (Document Request Queue:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 189.59 239.20 Tm (Review all student document submissions, update statuses \(Pending -> Processing ->) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 226.04 Tm (Ready for Pickup -> Completed / Action Required\), and attach remarks that automatically notify the student.) Tj ET
+0.957 0.467 0.129 rg
+54.00 212.38 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 210.38 Tm (Content & Schedule Publishing:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 209.00 210.38 Tm (Add or remove Announcements, FAQs, Calendar Events \(holiday closures trigger) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 197.22 Tm (automatic student notifications\), and edit weekly Registrar Schedule slots.) Tj ET
+0.957 0.467 0.129 rg
+54.00 183.56 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 181.56 Tm (Security & Email Confirmations:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 211.11 181.56 Tm (Every Personnel login dispatches an automated Nodemailer security confirmation email) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 168.40 Tm (\(with device name, IP address, timestamp, and an Unfamiliar Device alert when signing in from a new browser/device\).) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 155.24 Tm (Includes Audit Logs, Login History, Email Logs \(with live Ethereal preview links if no SMTP is set\), Student Inquiry) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 142.08 Tm (Transcripts, and Admin Staff Provisioning.) Tj ET
+0.957 0.467 0.129 rg
+54.00 128.42 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 126.42 Tm (Idle Session Auto-Logout:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 185.57 126.42 Tm (Tracks user activity and issues a 14-minute inactivity warning before automatically signing) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 113.26 Tm (out at 15 minutes to protect shared registrar workstations.) Tj ET
+0.820 0.850 0.890 RG 0.65 w 46.00 34.00 m 566.00 34.00 l S
+BT /F1 8.00 Tf 0.380 0.440 0.520 rg 1 0 0 1 46.00 21.00 Tm (Queuely | University Registrar Buddy -- Complete System Guide) Tj ET
+BT /F2 8.00 Tf 0.090 0.275 0.635 rg 1 0 0 1 522.94 21.00 Tm (Page 2 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 9853 >>
+stream
+BT /F2 8.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 46.00 762.00 Tm (Queuely | University Registrar Buddy) Tj ET
+BT /F1 8.50 Tf 0.380 0.440 0.520 rg 1 0 0 1 494.94 762.00 Tm (04. Where to Use It) Tj ET
+0.820 0.850 0.890 RG 0.70 w 46.00 756.00 m 566.00 756.00 l S
+0.957 0.467 0.129 rg
+46.00 712.00 28.00 18.00 re f
+BT /F2 9.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.31 717.00 Tm (04) Tj ET
+BT /F2 13.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 82.00 716.00 Tm (Where & How to Use Every Module) Tj ET
+0.090 0.275 0.635 RG 1.10 w 46.00 706.00 m 566.00 706.00 l S
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 684.40 Tm (Use the map below to know exactly where each feature lives in the interface and which campus scenario it solves.) Tj ET
+0.090 0.275 0.635 rg
+46.00 654.37 520.00 22.00 re f
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.00 661.37 Tm (Feature / Module) Tj ET
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 162.00 661.37 Tm (Who Uses It) Tj ET
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 240.00 661.37 Tm (Where to Find It) Tj ET
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 388.00 661.37 Tm (When / Why to Use It) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 622.97 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 641.37 Tm (Intro & Portal Switch) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 641.37 Tm (Everyone) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 641.37 Tm (Landing Screen -> Start Journey) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 641.37 Tm (Choose Student Portal or Personnel Portal) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 630.17 Tm (\(strictly separated\).) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 591.57 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 609.97 Tm (Live Office Status) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 609.97 Tm (Students / Public) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 609.97 Tm (Login Screen & Student Dashboard) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 609.97 Tm (Check if the Registrar is OPEN, ON BREAK,) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 598.77 Tm (BUSY, or CLOSED before walking in.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 560.17 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 578.57 Tm (AI Voice & Chat Buddy) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 578.57 Tm (Students) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 578.57 Tm (Sidebar: AI Voice Buddy / Floating) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 567.37 Tm (Mic) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 578.57 Tm (Ask about TOR fees, office hours, or) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 567.37 Tm (clearances via voice or text in EN/FIL.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 528.77 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 547.17 Tm (Employee Availability) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 547.17 Tm (Students) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 547.17 Tm (Sidebar: Employee Directory /) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 535.97 Tm (Availability) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 547.17 Tm (Find which window handles Records vs.) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 535.97 Tm (Enrollment and check if staff are free.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 497.37 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 515.77 Tm (Document Guides &) Tj ET
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 504.57 Tm (Form) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 515.77 Tm (Students) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 515.77 Tm (Sidebar: Document Guide) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 515.77 Tm (Check required IDs/fees and submit online) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 504.57 Tm (document requests with tracking.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 465.97 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 484.37 Tm (Calendar, FAQs, News) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 484.37 Tm (Students) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 484.37 Tm (Sidebar: Schedule / Announcements) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 473.17 Tm (/ FAQs) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 484.37 Tm (Verify enrollment deadlines, holidays, and) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 473.17 Tm (official registrar advisories.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 434.57 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 452.97 Tm (Quests & Accessibility) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 452.97 Tm (Students) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 452.97 Tm (Dashboard Quests / Settings & Top) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 441.77 Tm (Bar) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 452.97 Tm (Track exploration badges; turn on Dark Mode,) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 441.77 Tm (EN/FIL, A+, or High Contrast.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 403.17 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 421.57 Tm (Office & Window Ops) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 421.57 Tm (Staff / Admin) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 421.57 Tm (Personnel: Office Operations) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 421.57 Tm (Switch office to ON BREAK/CLOSED or) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 410.37 Tm (update staff window availability live.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 371.77 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 390.17 Tm (Process Requests) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 390.17 Tm (Staff / Admin) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 390.17 Tm (Personnel: Document Requests) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 390.17 Tm (Move requests to Ready for Pickup and send) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 378.97 Tm (remarks to student notifications.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 340.37 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 358.77 Tm (Publish Content) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 358.77 Tm (Staff / Admin) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 358.77 Tm (Personnel: Content & Schedule) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 358.77 Tm (Post urgent announcements, holiday closures,) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 347.57 Tm (FAQs, or revised office hours.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 308.97 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 327.37 Tm (Security & Provisioning) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 327.37 Tm (Supervisor /) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 162.00 316.17 Tm (Admin) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 240.00 327.37 Tm (Personnel: Security & Emails) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 327.37 Tm (Review login security emails, unfamiliar) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 388.00 316.17 Tm (device alerts, audit logs, and add staff.) Tj ET
+0.957 0.467 0.129 rg
+46.00 274.97 28.00 18.00 re f
+BT /F2 9.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.31 279.97 Tm (05) Tj ET
+BT /F2 13.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 82.00 278.97 Tm (Installation, .env Secrets & VS Code Guide) Tj ET
+0.090 0.275 0.635 RG 1.10 w 46.00 268.97 m 566.00 268.97 l S
+BT /F2 10.80 Tf 0.059 0.102 0.200 rg 1 0 0 1 46.00 241.97 Tm (A. First-Time Setup on Windows / macOS \(Terminal inside VS Code\)) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 223.37 Tm (Make sure your terminal is inside the project folder \(where package.json lives\), not your user home directory. On Windows) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 209.74 Tm (npm 11+, approve esbuild install scripts once if prompted.) Tj ET
+0.080 0.120 0.220 rg
+46.00 119.70 520.00 82.00 re f
+BT /F2 8.20 Tf 1.000 0.720 0.450 rg 1 0 0 1 58.00 187.70 Tm (Run in VS Code Terminal \(PowerShell / Bash\)) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 172.70 Tm (cd C:\\Users\\<YourName>\\Downloads\\queuely-_-university-registrar-buddy) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 160.70 Tm (npm install) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 148.70 Tm (npm install-scripts approve esbuild) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 136.70 Tm (npm run dev) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 101.10 Tm (Once running, open http://localhost:3000 in your browser. Press Ctrl+C in the terminal when you want to stop the server.) Tj ET
+BT /F2 10.80 Tf 0.059 0.102 0.200 rg 1 0 0 1 46.00 78.07 Tm (B. Configuring Secrets in .env \(Keep One Clean Line per Variable\)) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 59.47 Tm (Create a file named .env in the project root \(next to .env.example\). Never duplicate keys or commit .env to GitHub.) Tj ET
+0.820 0.850 0.890 RG 0.65 w 46.00 34.00 m 566.00 34.00 l S
+BT /F1 8.00 Tf 0.380 0.440 0.520 rg 1 0 0 1 46.00 21.00 Tm (Queuely | University Registrar Buddy -- Complete System Guide) Tj ET
+BT /F2 8.00 Tf 0.090 0.275 0.635 rg 1 0 0 1 522.94 21.00 Tm (Page 3 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 7801 >>
+stream
+BT /F2 8.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 46.00 762.00 Tm (Queuely | University Registrar Buddy) Tj ET
+BT /F1 8.50 Tf 0.380 0.440 0.520 rg 1 0 0 1 487.88 762.00 Tm (05. Setup & VS Code) Tj ET
+0.820 0.850 0.890 RG 0.70 w 46.00 756.00 m 566.00 756.00 l S
+0.080 0.120 0.220 rg
+46.00 594.00 520.00 142.00 re f
+BT /F2 8.20 Tf 1.000 0.720 0.450 rg 1 0 0 1 58.00 722.00 Tm (Example .env configuration) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 707.00 Tm (ADMIN_PASSCODE=your-chosen-strong-admin-password) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 695.00 Tm (SESSION_SECRET=any-random-string-at-least-32-characters-long) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 683.00 Tm (GEMINI_API_KEY=your-google-ai-studio-gemini-key) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 671.00 Tm (# Optional: Real Gmail SMTP for personnel login emails \(omit to use Ethereal preview\)) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 659.00 Tm (SMTP_HOST=smtp.gmail.com) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 647.00 Tm (SMTP_PORT=465) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 635.00 Tm (SMTP_USER=your-school-account@gmail.com) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 623.00 Tm (SMTP_PASS=your-16-char-google-app-password) Tj ET
+BT /F3 8.40 Tf 0.920 0.960 1.000 rg 1 0 0 1 58.00 611.00 Tm (SMTP_FROM="Queuely Registrar Buddy <your-school-account@gmail.com>") Tj ET
+1.000 0.957 0.922 rg
+0.820 0.850 0.890 RG 0.60 w
+46.00 501.00 520.00 84.00 re B
+0.957 0.467 0.129 rg
+46.00 501.00 4.00 84.00 re f
+BT /F2 9.80 Tf 0.957 0.467 0.129 rg 1 0 0 1 60.00 569.00 Tm (Using VS Code Live Server \(Frontend-Only Standalone Mode\)) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 554.00 Tm (If you want to preview the lightweight frontend without Node/Express, install the 'Live Server' extension in VS Code,) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 541.00 Tm (right-click public/assets/aistudio/Queuely_Complete_Frontend__1__fb4270f7.html, and click 'Open with Live Server'.) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 528.00 Tm (Note: Live Server mode runs in browser memory \(Demo Mode + Web Speech API\) without persistent JSON database) Tj ET
+BT /F1 9.20 Tf 0.120 0.160 0.230 rg 1 0 0 1 60.00 515.00 Tm (saves, Gemini server key protection, or Nodemailer emails.) Tj ET
+0.957 0.467 0.129 rg
+46.00 467.00 28.00 18.00 re f
+BT /F2 9.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.31 472.00 Tm (06) Tj ET
+BT /F2 13.50 Tf 0.090 0.275 0.635 rg 1 0 0 1 82.00 471.00 Tm (Project File Map & Sharing Beyond Localhost) Tj ET
+0.090 0.275 0.635 RG 1.10 w 46.00 461.00 m 566.00 461.00 l S
+0.090 0.275 0.635 rg
+46.00 427.00 520.00 22.00 re f
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 52.00 434.00 Tm (Path) Tj ET
+BT /F2 8.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 284.00 434.00 Tm (Role in System) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 395.60 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 414.00 Tm (server.ts) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 414.00 Tm (Main Express API + Vite dev middleware / production static server on port) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 402.80 Tm (3000.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 364.20 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 382.60 Tm (server/security.ts, store.ts) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 382.60 Tm (Password hashing, HMAC tokens, RBAC guards, atomic JSON) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 371.40 Tm (persistence.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 332.80 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 351.20 Tm (server/ai.ts, mailer.ts) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 351.20 Tm (Gemini AI chat/TTS/STT integration + Nodemailer SMTP/Ethereal email) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 340.00 Tm (sender.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 312.60 520.00 20.20 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 319.80 Tm (shared/types.ts) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 319.80 Tm (Shared TypeScript interfaces used by both frontend and backend.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 292.40 520.00 20.20 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 299.60 Tm (src/App.tsx, api.ts, i18n.ts) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 299.60 Tm (Portal router, API client, global search, idle timeout, EN/FIL translations.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 261.00 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 279.40 Tm (src/components/*) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 279.40 Tm (IntroScreen, AuthPortal, StudentDashboard, PersonnelDashboard,) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 268.20 Tm (VoiceAssistant, SettingsView.) Tj ET
+1.000 1.000 1.000 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 240.80 520.00 20.20 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 248.00 Tm (public/assets/aistudio/*.html) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 248.00 Tm (Standalone single-file HTML edition for VS Code Live Server.) Tj ET
+0.969 0.976 0.988 rg
+0.820 0.850 0.890 RG 0.45 w
+46.00 209.40 520.00 31.40 re B
+BT /F2 8.30 Tf 0.059 0.102 0.200 rg 1 0 0 1 52.00 227.80 Tm (public/Queuely_System_Guide_and_Features.pdf) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 227.80 Tm (This complete PDF manual \(accessible at) Tj ET
+BT /F1 8.30 Tf 0.120 0.160 0.230 rg 1 0 0 1 284.00 216.60 Tm (/Queuely_System_Guide_and_Features.pdf\).) Tj ET
+BT /F2 10.80 Tf 0.059 0.102 0.200 rg 1 0 0 1 46.00 184.40 Tm (Can Someone Open localhost:3000 on Another Device?) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 165.80 Tm (No. 'localhost' always points only to the device typing it. To share Queuely with classmates, professors, or staff on other) Tj ET
+BT /F1 9.60 Tf 0.120 0.160 0.230 rg 1 0 0 1 46.00 152.17 Tm (phones/laptops, use one of these three methods:) Tj ET
+0.957 0.467 0.129 rg
+54.00 136.74 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 134.74 Tm (1. AI Studio Share / Publish \(Easiest\):) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 237.47 134.74 Tm (Publish or share the hosted cloud preview URL directly from AI Studio so anyone) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 121.58 Tm (with the link can open it without your PC turned on.) Tj ET
+0.957 0.467 0.129 rg
+54.00 107.92 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 105.92 Tm (2. VS Code Port Forwarding:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 198.44 105.92 Tm (While 'npm run dev' is running on port 3000, open VS Code's PORTS tab, forward port) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 92.76 Tm (3000, change Visibility to 'Public', and share the generated *.devtunnels.ms link.) Tj ET
+0.957 0.467 0.129 rg
+54.00 79.10 4.50 4.50 re f
+BT /F2 9.40 Tf 0.059 0.102 0.200 rg 1 0 0 1 66.00 77.10 Tm (3. Production Server / Cloud Host:) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 222.28 77.10 Tm (Deploy to Render, Railway, Cloud Run, or a university VPS using build command) Tj ET
+BT /F1 9.40 Tf 0.120 0.160 0.230 rg 1 0 0 1 66.00 63.94 Tm ('npm run build' and start command 'npm start' with your .env secrets configured on the host.) Tj ET
+0.820 0.850 0.890 RG 0.65 w 46.00 34.00 m 566.00 34.00 l S
+BT /F1 8.00 Tf 0.380 0.440 0.520 rg 1 0 0 1 46.00 21.00 Tm (Queuely | University Registrar Buddy -- Complete System Guide) Tj ET
+BT /F2 8.00 Tf 0.090 0.275 0.635 rg 1 0 0 1 522.94 21.00 Tm (Page 4 of 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000143 00000 n 
+0000000240 00000 n 
+0000000342 00000 n 
+0000000437 00000 n 
+0000008142 00000 n 
+0000008288 00000 n 
+0000017972 00000 n 
+0000018118 00000 n 
+0000028023 00000 n 
+0000028171 00000 n 
+0000036024 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+36172
+%%EOF

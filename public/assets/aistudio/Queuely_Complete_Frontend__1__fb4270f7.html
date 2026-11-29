@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queuely | University Registrar Buddy (Standalone Live Server Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1746a2;
+      --blue-deep: #0e2a66;
+      --orange: #f47721;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    html.dark {
+      --bg: #091124;
+      --surface: #0f1a33;
+      --surface-soft: #13203d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    html.readable {
+      --font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
+      --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    }
+
+    html.high-contrast {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --text: #000000;
+      --border: #0f172a;
+    }
+
+    html.dark.high-contrast {
+      --bg: #000000;
+      --surface: #000000;
+      --text: #ffffff;
+      --border: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background .2s ease, color .2s ease;
+    }
+    h1, h2, h3, h4, .display { font-family: var(--font-display); }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+    /* Animations */
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes blinkEyes { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+    @keyframes waveArm { 0%,100% { transform: rotate(0deg); } 30% { transform: rotate(-18deg); } 60% { transform: rotate(12deg); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .float { animation: floatY 3s ease-in-out infinite; }
+    .blink { transform-box: fill-box; transform-origin: center; animation: blinkEyes 4s infinite; }
+    .wave { transform-box: fill-box; transform-origin: 20% 80%; animation: waveArm 1.4s infinite; }
+
+    /* Intro Screen */
+    .intro-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, #0c2150 0%, #1746a2 55%, #1e56c5 100%);
+    }
+    .intro-brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 12px 20px; border-radius: 18px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 18px;
+    }
+    .logo-box {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--orange); display: grid; place-items: center;
+    }
+    .mascot-btn {
+      background: transparent; border: none; cursor: pointer;
+      display: inline-flex; flex-direction: column; align-items: center;
+    }
+    .speech-bubble {
+      background: #fff; color: #0f172a; padding: 8px 14px;
+      border-radius: 14px; font-size: 12px; font-weight: 600;
+      margin-bottom: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+    .progress-wrap { width: 100%; max-width: 340px; margin-top: 22px; }
+    .progress-bar-bg {
+      height: 10px; border-radius: 999px; background: rgba(255,255,255,.2);
+      overflow: hidden; margin-top: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #f47721, #ffb16f);
+      transition: width .12s linear;
+    }
+    .btn-journey {
+      margin-top: 22px; padding: 15px 30px; border-radius: 16px; border: none;
+      background: linear-gradient(90deg, #f47721, #ff8f3f); color: #fff;
+      font-family: var(--font-display); font-weight: 800; font-size: 15px;
+      cursor: pointer; box-shadow: 0 12px 28px rgba(244,119,33,.35);
+      display: none;
+    }
+    .btn-journey:hover { transform: translateY(-2px); }
+
+    /* Auth Screen */
+    .auth-screen {
+      display: none; min-height: 100vh; padding: 24px;
+      align-items: center; justify-content: center;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(23,70,162,.1), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(244,119,33,.12), transparent 40%),
+        var(--bg);
+    }
+    .auth-card {
+      width: 100%; max-width: 480px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 32px; box-shadow: 0 20px 50px rgba(15,23,42,.1);
+      animation: fadeUp .35s ease;
+    }
+    .portal-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 6px; border-radius: 14px; background: var(--surface-soft);
+      border: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .portal-tab {
+      padding: 10px; border-radius: 10px; border: none; cursor: pointer;
+      font-family: var(--font-display); font-weight: 700; font-size: 13px;
+      background: transparent; color: var(--muted);
+    }
+    .portal-tab.active-student { background: var(--blue); color: #fff; }
+    .portal-tab.active-personnel { background: var(--orange); color: #fff; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text); font-size: 13px;
+    }
+    .btn-primary {
+      width: 100%; padding: 12px 16px; border-radius: 12px; border: none;
+      background: var(--blue); color: #fff; font-family: var(--font-display);
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-orange { background: var(--orange); }
+
+    /* Main App */
+    .app-shell { display: none; min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; width: 255px;
+      background: var(--surface); border-right: 1px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between;
+      z-index: 30;
+    }
+    .nav-btn {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: none;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+      text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      margin-bottom: 4px;
+    }
+    .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-btn.active { background: var(--blue); color: #fff; }
+    .main-area { margin-left: 255px; min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .content { padding: 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; margin-bottom: 18px;
+    }
+    .hero {
+      background: linear-gradient(120deg, var(--blue-deep), var(--blue));
+      color: #fff; border-radius: 22px; padding: 26px; margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 8px;
+      font-size: 11px; font-weight: 700;
+    }
+    .badge-open { background: #dcfce7; color: #166534; }
+    .badge-busy { background: #fee2e2; color: #991b1b; }
+    .badge-break { background: #fef3c7; color: #92400e; }
+    .page-panel { display: none; animation: fadeUp .25s ease; }
+    .page-panel.active { display: block; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
+    .chat-box { height: 300px; overflow-y: auto; padding: 14px; background: var(--surface-soft); border-radius: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 13px; }
+    .msg-bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+    .msg-user { align-self: flex-end; background: var(--blue); color: #fff; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--blue); color: #fff;
+      padding: 12px 18px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      display: none; z-index: 99; box-shadow: 0 10px 24px rgba(0,0,0,.2);
+    }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); transition: transform .25s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .main-area { margin-left: 0; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. INTERACTIVE INTRO SCREEN -->
+  <section id="introScreen" class="intro-screen">
+    <div class="intro-brand">
+      <div class="logo-box">
+        <svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true">
+          <circle cx="44" cy="43" r="26" fill="none" stroke="white" stroke-width="10"/>
+          <path d="M63 62 L83 82" stroke="#102e68" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="44" cy="43" r="7" fill="white"/>
+        </svg>
+      </div>
+      <div style="text-align:left">
+        <div class="display" style="font-size:24px;font-weight:800;">Queue<span style="color:#ffb16f">ly</span></div>
+        <div style="font-size:11px;opacity:.85;">University Registrar Buddy</div>
+      </div>
+    </div>
+
+    <button id="introMascotBtn" class="mascot-btn float" type="button" onclick="pokeMascot()" aria-label="Interactive Queuely Mascot">
+      <div id="introSpeech" class="speech-bubble">Hi! Tap me or click Start Your Journey!</div>
+      <svg viewBox="0 0 180 180" width="150" height="150" aria-hidden="true">
+        <line x1="90" y1="22" x2="90" y2="38" stroke="#f47721" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="90" cy="18" r="7" fill="#ff9545"/>
+        <g class="wave">
+          <path d="M36 96 C20 82, 16 66, 26 56" fill="none" stroke="#f47721" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="25" cy="54" r="8" fill="#fff" stroke="#f47721" stroke-width="3"/>
+        </g>
+        <path d="M144 96 C158 106, 160 120, 148 128" fill="none" stroke="#f47721" stroke-width="12" stroke-linecap="round"/>
+        <rect x="42" y="42" width="96" height="92" rx="36" fill="#1e56c5"/>
+        <path d="M114 114 L136 138" stroke="#f47721" stroke-width="14" stroke-linecap="round"/>
+        <rect x="53" y="57" width="74" height="56" rx="22" fill="#0b1733" stroke="#60a5fa" stroke-width="2"/>
+        <g class="blink">
+          <ellipse cx="74" cy="81" rx="7" ry="8.5" fill="#fff"/>
+          <circle cx="75" cy="81" r="3.4" fill="#1746a2"/>
+          <ellipse cx="106" cy="81" rx="7" ry="8.5" fill="#fff"/>
+          <circle cx="107" cy="81" r="3.4" fill="#1746a2"/>
+        </g>
+        <path d="M80 96 Q90 106 100 96" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="90,26 116,35 90,44 64,35" fill="#f47721" stroke="#fff" stroke-width="2"/>
+      </svg>
+    </button>
+
+    <h1 style="font-size:clamp(26px,5vw,42px);margin-top:8px;">Your Smart University Registrar Portal</h1>
+    <p style="max-width:480px;font-size:14px;opacity:.9;margin-top:8px;">
+      Check live office availability, browse staff windows, request documents, and chat with Queuely AI by voice or text.
+    </p>
+
+    <div id="introProgressWrap" class="progress-wrap">
+      <div style="display:flex;justify-content:space-between;font-size:12px;" class="mono">
+        <span>Loading Queuely Portal...</span>
+        <span id="introPct">0%</span>
+      </div>
+      <div class="progress-bar-bg"><div id="introFill" class="progress-bar-fill"></div></div>
+    </div>
+
+    <button id="startJourneyBtn" class="btn-journey" type="button" onclick="enterAuth()">
+      START YOUR JOURNEY →
+    </button>
+  </section>
+
+  <!-- 2. SEPARATE STUDENT & PERSONNEL PORTAL LOGIN -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="portal-tabs">
+        <button id="tabStudent" class="portal-tab active-student" type="button" onclick="switchPortal('student')">Student Portal</button>
+        <button id="tabPersonnel" class="portal-tab" type="button" onclick="switchPortal('personnel')">Personnel Portal</button>
+      </div>
+
+      <h2 id="authHeading" style="color:var(--blue);margin-bottom:6px;">Student Sign In</h2>
+      <p id="authSub" style="font-size:12px;color:var(--muted);margin-bottom:18px;">
+        Sign in with your Student ID or email (connects to Express backend when running, or runs standalone in Live Server Demo Mode).
+      </p>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="field">
+          <label for="authName">Full Name</label>
+          <input id="authName" type="text" placeholder="Enter your name" required />
+        </div>
+        <div class="field">
+          <label id="authIdLabel" for="authId">Student ID or Email</label>
+          <input id="authId" type="text" placeholder="e.g. 2026-00182 or student@university.edu" required />
+        </div>
+        <div class="field">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" placeholder="Enter password" required />
+        </div>
+        <button id="authSubmitBtn" class="btn-primary" type="submit">Enter Student Portal →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. MAIN PORTAL APPLICATION -->
+  <div id="appShell" class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;padding-bottom:16px;margin-bottom:14px;border-bottom:1px solid var(--border);">
+          <div class="logo-box" style="width:36px;height:36px;">
+            <svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true">
+              <circle cx="44" cy="43" r="26" fill="none" stroke="white" stroke-width="10"/>
+              <path d="M63 62 L83 82" stroke="#102e68" stroke-width="12" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="display" style="font-weight:800;font-size:18px;color:var(--blue);">Queue<span style="color:var(--orange)">ly</span></div>
+            <div id="roleBadge" style="font-size:11px;color:var(--muted);">Student Portal</div>
+          </div>
+        </div>
+
+        <nav id="navList"></nav>
+      </div>
+
+      <div>
+        <div style="padding:12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border);margin-bottom:10px;">
+          <strong id="sideUserName" style="display:block;font-size:13px;">Student</strong>
+          <small id="sideUserId" class="mono" style="font-size:11px;color:var(--muted);">ID</small>
+        </div>
+        <button class="btn-primary btn-orange" type="button" onclick="signOut()">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" onclick="document.getElementById('sidebar').classList.toggle('open')" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);cursor:pointer;">☰</button>
+          <input id="globalSearch" type="search" oninput="runGlobalSearch()" placeholder="Search staff, FAQs, documents..." style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);font-size:12px;width:220px;" />
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="liveDatePill" class="mono" style="font-size:12px;color:var(--muted);"></span>
+          <button type="button" onclick="toggleLanguage()" id="langBtn" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;">EN</button>
+          <button type="button" onclick="toggleDark()" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;">Theme</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <section id="panel-dashboard" class="page-panel active">
+          <div class="hero">
+            <div>
+              <h2 id="welcomeTitle" style="font-size:28px;">Welcome!</h2>
+              <p style="font-size:13px;opacity:.9;margin-top:6px;max-width:520px;">
+                Check live registrar office hours, view employee windows, request official documents, or speak with Queuely AI Voice Buddy.
+              </p>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;opacity:.8;">LIVE OFFICE STATUS</div>
+              <div id="officeStatusHero" class="display" style="font-size:24px;font-weight:800;color:#ffb16f;">OPEN</div>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="card"><small style="color:var(--muted);">Registrar Staff</small><h3 class="mono" style="font-size:26px;margin-top:4px;">6</h3></div>
+            <div class="card"><small style="color:var(--muted);">Available Now</small><h3 id="availCount" class="mono" style="font-size:26px;margin-top:4px;color:#159b68;">4</h3></div>
+            <div class="card"><small style="color:var(--muted);">Document Guides</small><h3 class="mono" style="font-size:26px;margin-top:4px;color:var(--orange);">4</h3></div>
+            <div class="card"><small style="color:var(--muted);">Announcements</small><h3 class="mono" style="font-size:26px;margin-top:4px;color:var(--blue);">3</h3></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-bottom:12px;color:var(--blue);">Quick Access</h3>
+              <div class="grid-2">
+                <button class="card" style="cursor:pointer;text-align:left;margin:0;" onclick="openPanel('voice')"><strong>AI Voice Buddy</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">Speak or type questions</p></button>
+                <button class="card" style="cursor:pointer;text-align:left;margin:0;" onclick="openPanel('employees')"><strong>Employee Directory</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">Staff &amp; windows</p></button>
+                <button class="card" style="cursor:pointer;text-align:left;margin:0;" onclick="openPanel('availability')"><strong>Availability Table</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">Live counter status</p></button>
+                <button class="card" style="cursor:pointer;text-align:left;margin:0;" onclick="openPanel('documents')"><strong>Document Guide</strong><p style="font-size:12px;color:var(--muted);margin-top:4px;">TOR, COE, COG, Good Moral</p></button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:12px;color:var(--blue);">Latest Announcements</h3>
+              <div style="font-size:13px;display:grid;gap:10px;">
+                <div><strong style="color:var(--orange);">Important ·</strong> Enrollment Verification at Window 2 &amp; Window 5.</div>
+                <div><strong style="color:var(--orange);">Reminder ·</strong> Bring valid Student ID when claiming Transcripts.</div>
+                <div><strong style="color:var(--orange);">Info ·</strong> Regular office hours are Mon–Fri, 8:00 AM – 5:00 PM.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI VOICE ASSISTANT -->
+        <section id="panel-voice" class="page-panel">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h3 style="color:var(--blue);">Queuely AI Voice &amp; Chat Assistant</h3>
+                <small style="color:var(--muted);">Uses Web Speech API microphone + SpeechSynthesis (or connects to backend /api/ai/chat if running).</small>
+              </div>
+              <button type="button" onclick="toggleMute()" id="muteBtn" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;">Audio: ON</button>
+            </div>
+            <div id="chatMessages" class="chat-box">
+              <div class="msg msg-bot">Hello! I am Queuely Voice Buddy. Tap the Mic button to speak, or type your question below!</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+              <input id="chatInput" type="text" placeholder="Ask about office hours, TOR, enrollment, or staff..." onkeydown="if(event.key==='Enter')sendChat()" style="flex:1;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);" />
+              <button type="button" onclick="startMic()" style="padding:11px 16px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-weight:700;cursor:pointer;">🎙 Speak</button>
+              <button type="button" onclick="sendChat()" style="padding:11px 18px;border-radius:10px;border:none;background:var(--orange);color:#fff;font-weight:700;cursor:pointer;">Send</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- EMPLOYEES -->
+        <section id="panel-employees" class="page-panel">
+          <div class="card">
+            <h3 style="color:var(--blue);margin-bottom:14px;">Registrar Employee Directory</h3>
+            <div id="empGrid" class="grid-3"></div>
+          </div>
+        </section>
+
+        <!-- AVAILABILITY -->
+        <section id="panel-availability" class="page-panel">
+          <div class="card">
+            <h3 style="color:var(--blue);margin-bottom:14px;">Employee Availability &amp; Office Hours</h3>
+            <table>
+              <thead><tr><th>Name</th><th>Department</th><th>Window</th><th>Status</th><th>Hours</th></tr></thead>
+              <tbody id="availTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- DOCUMENTS -->
+        <section id="panel-documents" class="page-panel">
+          <div class="card">
+            <h3 style="color:var(--blue);margin-bottom:12px;">Document Request Guide</h3>
+            <div class="grid-2">
+              <div class="card" style="margin:0;"><h4>Transcript of Records (TOR)</h4><p style="font-size:12px;color:var(--muted);margin-top:4px;">5–7 Working Days · PHP 150/page · Window 1 (Records). Bring Student ID, Clearance, and 2x2 photo.</p></div>
+              <div class="card" style="margin:0;"><h4>Certificate of Enrollment (COE)</h4><p style="font-size:12px;color:var(--muted);margin-top:4px;">1–2 Working Days · PHP 75 · Window 2 (Enrollment). Bring validated Student ID.</p></div>
+              <div class="card" style="margin:0;"><h4>Certificate of Grades (COG)</h4><p style="font-size:12px;color:var(--muted);margin-top:4px;">1–2 Working Days · PHP 75 · Window 3 (Evaluation). Bring Student ID.</p></div>
+              <div class="card" style="margin:0;"><h4>Good Moral Certificate</h4><p style="font-size:12px;color:var(--muted);margin-top:4px;">2–3 Working Days · PHP 80 · Admin &amp; Student Affairs. Bring Student ID &amp; purpose letter.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS & ABOUT -->
+        <section id="panel-settings" class="page-panel">
+          <div class="card">
+            <h3 style="color:var(--blue);margin-bottom:14px;">Accessibility &amp; Profile Settings</h3>
+            <div class="grid-2">
+              <button type="button" class="btn-primary" onclick="toggleDark()">Toggle Dark / Light Mode</button>
+              <button type="button" class="btn-primary btn-orange" onclick="document.documentElement.classList.toggle('readable')">Toggle Readable Font</button>
+              <button type="button" class="btn-primary" onclick="document.documentElement.classList.toggle('high-contrast')">Toggle High Contrast</button>
+              <button type="button" class="btn-primary btn-orange" onclick="toggleLanguage()">Switch English / Filipino</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="color:var(--blue);margin-bottom:8px;">About Queuely</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.7;">
+              Queuely is a University Registrar Assistant System built to help students check registrar office availability, employee directories, document guides, and ask questions using an interactive AI Voice Buddy.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const employees = [
+      { name: 'Maria Santos', department: 'Records', position: 'Records Officer', status: 'Available', window: 'Window 1', hours: '8:00 AM - 5:00 PM' },
+      { name: 'John Reyes', department: 'Enrollment', position: 'Enrollment Officer', status: 'Busy', window: 'Window 2', hours: '8:00 AM - 5:00 PM' },
+      { name: 'Angela Cruz', department: 'Evaluation', position: 'Evaluation Staff', status: 'Available', window: 'Window 3', hours: '8:00 AM - 5:00 PM' },
+      { name: 'Robert Dela Cruz', department: 'Administration', position: 'Administrative Officer', status: 'On Break', window: 'Admin Desk', hours: '8:00 AM - 5:00 PM' },
+      { name: 'Sofia Garcia', department: 'Records', position: 'Records Assistant', status: 'Available', window: 'Window 4', hours: '8:00 AM - 5:00 PM' },
+      { name: 'Daniel Mendoza', department: 'Enrollment', position: 'Enrollment Assistant', status: 'Available', window: 'Window 5', hours: '8:00 AM - 5:00 PM' }
+    ];
+
+    let currentPortal = 'student';
+    let currentLang = 'en';
+    let isMuted = false;
+
+    // Intro progress animation
+    (function runIntro() {
+      let pct = 0;
+      const fill = document.getElementById('introFill');
+      const pctEl = document.getElementById('introPct');
+      const timer = setInterval(() => {
+        pct = Math.min(100, pct + 5);
+        fill.style.width = pct + '%';
+        pctEl.textContent = pct + '%';
+        if (pct >= 100) {
+          clearInterval(timer);
+          document.getElementById('introProgressWrap').style.display = 'none';
+          document.getElementById('startJourneyBtn').style.display = 'inline-block';
+        }
+      }, 60);
+    })();
+
+    function pokeMascot() {
+      const msgs = [
+        'Hi! Tap Start Your Journey when ready!',
+        'Need your TOR or office hours? Ask me!',
+        'Queuely supports voice & text chat!'
+      ];
+      const el = document.getElementById('introSpeech');
+      el.textContent = msgs[(msgs.indexOf(el.textContent) + 1) % msgs.length];
+    }
+
+    function enterAuth() {
+      document.getElementById('introScreen').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'flex';
+    }
+
+    function switchPortal(portal) {
+      currentPortal = portal;
+      document.getElementById('tabStudent').className = 'portal-tab ' + (portal === 'student' ? 'active-student' : '');
+      document.getElementById('tabPersonnel').className = 'portal-tab ' + (portal === 'personnel' ? 'active-personnel' : '');
+      document.getElementById('authHeading').textContent = portal === 'student' ? 'Student Sign In' : 'Personnel Sign In';
+      document.getElementById('authIdLabel').textContent = portal === 'student' ? 'Student ID or Email' : 'Personnel ID or Official Email';
+      const btn = document.getElementById('authSubmitBtn');
+      btn.textContent = portal === 'student' ? 'Enter Student Portal →' : 'Enter Personnel Portal →';
+      btn.className = 'btn-primary ' + (portal === 'personnel' ? 'btn-orange' : '');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const id = document.getElementById('authId').value.trim();
+      if (!name || !id) return;
+
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appShell').style.display = 'block';
+      document.getElementById('sideUserName').textContent = name;
+      document.getElementById('sideUserId').textContent = id;
+      document.getElementById('welcomeTitle').textContent = 'Welcome back, ' + name + '!';
+      document.getElementById('roleBadge').textContent = currentPortal === 'student' ? 'Student Portal' : 'Personnel Console';
+      document.getElementById('liveDatePill').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+
+      buildNav();
+      renderEmployees();
+      computeOfficeStatus();
+      showToast('Signed in to ' + (currentPortal === 'student' ? 'Student' : 'Personnel') + ' Portal');
+    }
+
+    function signOut() {
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'flex';
+      document.getElementById('authForm').reset();
+    }
+
+    function buildNav() {
+      const items = [
+        ['dashboard', 'Dashboard'],
+        ['voice', 'AI Voice Buddy'],
+        ['employees', 'Employee Directory'],
+        ['availability', 'Employee Availability'],
+        ['documents', 'Document Guide'],
+        ['settings', 'Settings & About']
+      ];
+      document.getElementById('navList').innerHTML = items.map(([id, label], idx) =>
+        `<button class="nav-btn ${idx === 0 ? 'active' : ''}" data-panel="${id}" onclick="openPanel('${id}')">${label}</button>`
+      ).join('');
+    }
+
+    function openPanel(id) {
+      document.querySelectorAll('.page-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + id)?.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.panel === id));
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function renderEmployees(list = employees) {
+      document.getElementById('empGrid').innerHTML = list.map(e => `
+        <div class="card" style="margin:0;">
+          <h4>${e.name}</h4>
+          <p style="font-size:12px;color:var(--muted);margin:4px 0 8px;">${e.position} · ${e.department} (${e.window})</p>
+          <span class="badge ${e.status === 'Available' ? 'badge-open' : e.status === 'Busy' ? 'badge-busy' : 'badge-break'}">${e.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('availTableBody').innerHTML = list.map(e => `
+        <tr>
+          <td><strong>${e.name}</strong></td>
+          <td>${e.department}</td>
+          <td>${e.window}</td>
+          <td><span class="badge ${e.status === 'Available' ? 'badge-open' : e.status === 'Busy' ? 'badge-busy' : 'badge-break'}">${e.status}</span></td>
+          <td class="mono">${e.hours}</td>
+        </tr>
+      `).join('');
+    }
+
+    function computeOfficeStatus() {
+      const now = new Date();
+      const day = now.getDay();
+      const hour = now.getHours() + now.getMinutes() / 60;
+      let status = 'CLOSED';
+      if (day >= 1 && day <= 5) {
+        if (hour >= 8 && hour < 12) status = 'OPEN';
+        else if (hour >= 12 && hour < 13) status = 'ON BREAK';
+        else if (hour >= 13 && hour < 17) status = 'OPEN';
+      }
+      document.getElementById('officeStatusHero').textContent = status;
+    }
+
+    function runGlobalSearch() {
+      const q = document.getElementById('globalSearch').value.toLowerCase();
+      const filtered = employees.filter(e => `${e.name} ${e.department} ${e.position}`.toLowerCase().includes(q));
+      renderEmployees(filtered);
+    }
+
+    function toggleDark() { document.documentElement.classList.toggle('dark'); }
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'fil' : 'en';
+      document.getElementById('langBtn').textContent = currentLang.toUpperCase();
+      showToast('Language switched to ' + (currentLang === 'en' ? 'English' : 'Filipino'));
+    }
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('muteBtn').textContent = isMuted ? 'Audio: MUTED' : 'Audio: ON';
+      if (isMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function startMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('SpeechRecognition not supported in this browser; please type your question.');
+        return;
+      }
+      const rec = new SR();
+      rec.lang = currentLang === 'fil' ? 'fil-PH' : 'en-US';
+      rec.onresult = (ev) => {
+        const text = ev.results[0][0].transcript;
+        document.getElementById('chatInput').value = text;
+        sendChat();
+      };
+      rec.start();
+      showToast('Listening... Speak your registrar question.');
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendMsg(text, 'msg-user');
+
+      const lower = text.toLowerCase();
+      let reply = 'Hi! I am running in standalone Live Server Demo Mode. Regular registrar hours are Monday–Friday 8:00 AM–5:00 PM (12:00 PM–1:00 PM lunch break).';
+      if (lower.includes('transcript') || lower.includes('tor')) {
+        reply = 'To request a Transcript of Records (TOR), bring your Student ID, clearance form, and 2x2 ID photo to Window 1 (Records). Processing takes 5–7 working days.';
+      } else if (lower.includes('enroll')) {
+        reply = 'For enrollment concerns, visit Enrollment Officers at Window 2 or Window 5 with your Registration Form and adviser endorsement.';
+      } else if (lower.includes('who') || lower.includes('available') || lower.includes('employee')) {
+        reply = 'Currently available staff include: ' + employees.filter(e => e.status === 'Available').map(e => `${e.name} (${e.window})`).join(', ') + '.';
+      }
+
+      setTimeout(() => {
+        appendMsg(reply, 'msg-bot');
+        if (!isMuted && 'speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(reply);
+          u.lang = currentLang === 'fil' ? 'fil-PH' : 'en-US';
+          window.speechSynthesis.speak(u);
+        }
+      }, 450);
+    }
+
+    function appendMsg(text, cls) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg ' + cls;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+  </script>
+</body>
+</html>
