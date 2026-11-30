@@ -73,6 +73,7 @@ Group: Group 3
 Members:
 
 Eric Richarc Ropan
+
 Elainne Perillo
 Charls Funelas
 John Benedict Obstaculo
