@@ -69,6 +69,7 @@ Persistent storage uses a local JSON file (data/queuely-db.json), so new records
 When optional GEMINI_API_KEY or SMTP_* environment variables are not configured, AI responses run in built-in Demo Mode and emails use Ethereal/test transport previews.
 Developers
 Group: Group 3
+
 Members:
 
 Eric Richarc Ropan
