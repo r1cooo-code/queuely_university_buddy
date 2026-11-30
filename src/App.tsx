@@ -226,17 +226,13 @@ export function App() {
     setEmailBanner(auth.emailConfirmation || null);
     setStage('portal');
 
-    await loadPublicPortal();
-    await loadNotifications();
-
     if (auth.user.role === 'student') {
       setStudentTab('dashboard');
-      await loadRequests();
+      await Promise.all([loadPublicPortal(), loadNotifications(), loadRequests()]);
     } else {
       setPersonnelTab('ops');
-      await loadPersonnelOverview();
+      await Promise.all([loadPublicPortal(), loadNotifications(), loadPersonnelOverview()]);
     }
-
     showToast(`Welcome to Queuely, ${auth.user.name}!`);
   };
 
