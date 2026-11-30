@@ -47,6 +47,8 @@ import {
   DEFAULT_ACCESSIBILITY,
   DEFAULT_QUESTS,
   getDb,
+  initStore,
+  isPostgresEnabled,
   sanitizeLanguage,
   saveDb,
   type StoredUser,
@@ -82,6 +84,7 @@ function getPublicPortalSnapshot(): PublicPortalData {
 }
 
 async function startServer(): Promise<void> {
+  await initStore();
   const app = express();
   app.set('trust proxy', true);
   app.use(express.json({ limit: '6mb' }));
@@ -94,6 +97,7 @@ async function startServer(): Promise<void> {
       ok: true,
       ai: getAiConfigStatus(),
       email: getSmtpStatus(),
+      persistence: isPostgresEnabled() ? 'postgresql' : 'local-json',
       timestamp: new Date().toISOString(),
     });
   });
