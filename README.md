@@ -75,14 +75,22 @@ Members:
 Eric Richarc Ropan
 
 Elainne Perillo
+
 Charls Funelas
+
 John Benedict Obstaculo
+
 Dhen Marc Berot
+
 Karl Valencicano
+
 Janesa Santo-Alla
+
 Hans Philip Lubang
 
 Academic Project
 This system was developed as an academic project for the Bachelor of Science in Information Technology (BSIT) program.
+
 Section: BSIT 3C
+
 School: Bicol University Polangui
