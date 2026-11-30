@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { Pool } from 'pg';
 import type {
   AccessibilityPrefs,
   Announcement,
@@ -51,6 +52,51 @@ export interface QueuelyDatabase {
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'queuely-db.json');
+const OFFICE_TIMEZONE = process.env.OFFICE_TIMEZONE?.trim() || 'Asia/Manila';
+
+function getOfficeTimeParts(date: Date = new Date()): {
+  dateStr: string;
+  dayOfWeek: number;
+  hourDecimal: number;
+} {
+  try {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: OFFICE_TIMEZONE,
+      weekday: 'short',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+    const parts = formatter.formatToParts(date);
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const weekdayMap: Record<string, number> = {
+      Sun: 0,
+      Mon: 1,
+      Tue: 2,
+      Wed: 3,
+      Thu: 4,
+      Fri: 5,
+      Sat: 6,
+    };
+    const dayOfWeek = weekdayMap[map.weekday] ?? date.getDay();
+    const hour = Number(map.hour) % 24;
+    const minute = Number(map.minute) || 0;
+    return {
+      dateStr: `${map.year}-${map.month}-${map.day}`,
+      dayOfWeek,
+      hourDecimal: hour + minute / 60,
+    };
+  } catch {
+    return {
+      dateStr: date.toISOString().slice(0, 10),
+      dayOfWeek: date.getDay(),
+      hourDecimal: date.getHours() + date.getMinutes() / 60,
+    };
+  }
+}
 
 export const DEFAULT_ACCESSIBILITY: AccessibilityPrefs = {
   theme: 'light',
@@ -70,7 +116,7 @@ export const DEFAULT_QUESTS: QuestProgress = {
 
 function createSeedDatabase(): QueuelyDatabase {
   const now = new Date().toISOString();
-  const today = now.slice(0, 10);
+  const today = getOfficeTimeParts(new Date()).dateStr;
 
   return {
     users: [],
@@ -457,18 +503,120 @@ function ensureLoaded(): QueuelyDatabase {
 }
 
 let dbCache: QueuelyDatabase = ensureLoaded();
+let pgPool: Pool | null = null;
+let pgWriteChain: Promise<void> = Promise.resolve();
+
+function writeLocalJson(data: QueuelyDatabase): void {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+  const tmpFile = `${DB_FILE}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2), 'utf8');
+  fs.renameSync(tmpFile, DB_FILE);
+}
+
+async function createConnectedPool(databaseUrl: string): Promise<Pool> {
+  const isLocal =
+    databaseUrl.includes('localhost') ||
+    databaseUrl.includes('127.0.0.1') ||
+    databaseUrl.includes('sslmode=disable');
+  const preferSsl =
+    !isLocal && (databaseUrl.includes('.render.com') || databaseUrl.includes('sslmode=require'));
+
+  const pool = new Pool({
+    connectionString: databaseUrl,
+    ssl: preferSsl ? { rejectUnauthorized: false } : false,
+    max: 5,
+    connectionTimeoutMillis: 8000,
+  });
+
+  try {
+    await pool.query('SELECT 1');
+    return pool;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : '';
+    if (!isLocal && !preferSsl && /ssl|pg_hba\.conf/i.test(msg)) {
+      await pool.end().catch(() => undefined);
+      const sslPool = new Pool({
+        connectionString: databaseUrl,
+        ssl: { rejectUnauthorized: false },
+        max: 5,
+        connectionTimeoutMillis: 8000,
+      });
+      await sslPool.query('SELECT 1');
+      return sslPool;
+    }
+    await pool.end().catch(() => undefined);
+    throw err;
+  }
+}
+
+export async function initStore(): Promise<void> {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (!databaseUrl) {
+    return;
+  }
+
+  try {
+    pgPool = await createConnectedPool(databaseUrl);
+    await pgPool.query(`
+      CREATE TABLE IF NOT EXISTS queuely_store (
+        id TEXT PRIMARY KEY,
+        data JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+
+    const res = await pgPool.query<{ data: QueuelyDatabase }>(
+      'SELECT data FROM queuely_store WHERE id = $1',
+      ['main']
+    );
+
+    if (res.rows.length > 0 && res.rows[0]?.data) {
+      dbCache = res.rows[0].data;
+      writeLocalJson(dbCache);
+      console.log('Queuely store loaded from PostgreSQL.');
+    } else {
+      await pgPool.query(
+        `INSERT INTO queuely_store (id, data, updated_at)
+         VALUES ($1, $2::jsonb, NOW())
+         ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()`,
+        ['main', JSON.stringify(dbCache)]
+      );
+      console.log('Queuely store seeded in PostgreSQL.');
+    }
+  } catch (err) {
+    console.error('PostgreSQL connection failed, continuing with local JSON store:', err);
+    pgPool = null;
+  }
+}
+
+export function isPostgresEnabled(): boolean {
+  return Boolean(pgPool);
+}
 
 export function getDb(): QueuelyDatabase {
   return dbCache;
 }
 
 export function saveDb(): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  writeLocalJson(dbCache);
+  if (pgPool) {
+    const activePool = pgPool;
+    const payload = JSON.stringify(dbCache);
+    pgWriteChain = pgWriteChain
+      .then(async () => {
+        await activePool.query(
+          `INSERT INTO queuely_store (id, data, updated_at)
+           VALUES ($1, $2::jsonb, NOW())
+           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()`,
+          ['main', payload]
+        );
+      })
+      .catch((err) => {
+        console.error('Failed to persist Queuely state to PostgreSQL:', err);
+      });
   }
-  const tmpFile = `${DB_FILE}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(dbCache, null, 2), 'utf8');
-  fs.renameSync(tmpFile, DB_FILE);
 }
 
 export function toPublicUser(user: StoredUser): PublicUser {
@@ -502,8 +650,7 @@ export function computeOfficeStatus(db: QueuelyDatabase = dbCache): ComputedOffi
   }
 
   const now = new Date();
-  const day = now.getDay(); // 0 = Sun, 6 = Sat
-  const hourDecimal = now.getHours() + now.getMinutes() / 60;
+  const { dateStr: todayStr, dayOfWeek: day, hourDecimal } = getOfficeTimeParts(now);
 
   if (day === 0 || day === 6) {
     return {
@@ -516,7 +663,6 @@ export function computeOfficeStatus(db: QueuelyDatabase = dbCache): ComputedOffi
   }
 
   // Check if today matches a holiday calendar event
-  const todayStr = now.toISOString().slice(0, 10);
   const holidayToday = db.calendarEvents.find((ev) => ev.date === todayStr && ev.type === 'holiday');
   if (holidayToday) {
     return {
