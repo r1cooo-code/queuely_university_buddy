@@ -18,11 +18,36 @@ export function getSmtpStatus(): { smtpConfigured: boolean } {
   return { smtpConfigured: isSmtpConfigured() };
 }
 
+const SMTP_TIMEOUT_MS = 3500;
+
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(fallback), ms);
+    promise
+      .then((val) => {
+        clearTimeout(timer);
+        resolve(val);
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        resolve(fallback);
+      });
+  });
+}
+
 async function getEtherealAccount(): Promise<TestAccount | null> {
   if (!etherealAccountPromise) {
-    etherealAccountPromise = nodemailer.createTestAccount().catch(() => null);
+    etherealAccountPromise = withTimeout(
+      nodemailer.createTestAccount().catch(() => null),
+      SMTP_TIMEOUT_MS,
+      null
+    );
   }
-  return etherealAccountPromise;
+  const account = await etherealAccountPromise;
+  if (!account) {
+    etherealAccountPromise = null;
+  }
+  return account;
 }
 
 function escapeHtml(value: string): string {
@@ -32,6 +57,86 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+async function deliverEmailInBackground(params: {
+  recordId: string;
+  recipientEmail: string;
+  subject: string;
+  textBody: string;
+  htmlBody: string;
+}): Promise<void> {
+  let transportMode: EmailDispatchRecord['transportMode'] = 'local-preview';
+  let previewUrl: string | undefined;
+
+  if (isSmtpConfigured()) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT || 587),
+        secure: Number(process.env.SMTP_PORT || 587) === 465,
+        connectionTimeout: SMTP_TIMEOUT_MS,
+        greetingTimeout: SMTP_TIMEOUT_MS,
+        socketTimeout: SMTP_TIMEOUT_MS,
+        auth: {
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASS,
+        },
+      });
+      await transporter.sendMail({
+        from: process.env.SMTP_FROM || 'Queuely Registrar Buddy <no-reply@queuely.edu>',
+        to: params.recipientEmail,
+        subject: params.subject,
+        text: params.textBody,
+        html: params.htmlBody,
+      });
+      transportMode = 'smtp';
+    } catch {
+      transportMode = 'local-preview';
+    }
+  } else {
+    const testAccount = await getEtherealAccount();
+    if (testAccount) {
+      try {
+        const transporter = nodemailer.createTransport({
+          host: testAccount.smtp.host,
+          port: testAccount.smtp.port,
+          secure: testAccount.smtp.secure,
+          connectionTimeout: SMTP_TIMEOUT_MS,
+          greetingTimeout: SMTP_TIMEOUT_MS,
+          socketTimeout: SMTP_TIMEOUT_MS,
+          auth: {
+            user: testAccount.user,
+            pass: testAccount.pass,
+          },
+        });
+        const info = await transporter.sendMail({
+          from: process.env.SMTP_FROM || `"Queuely Registrar Buddy" <${testAccount.user}>`,
+          to: params.recipientEmail,
+          subject: params.subject,
+          text: params.textBody,
+          html: params.htmlBody,
+        });
+        transportMode = 'ethereal';
+        const url = nodemailer.getTestMessageUrl(info);
+        if (typeof url === 'string') {
+          previewUrl = url;
+        }
+      } catch {
+        transportMode = 'local-preview';
+      }
+    }
+  }
+
+  const db = getDb();
+  const target = db.emailLogs.find((item) => item.id === params.recordId);
+  if (target) {
+    target.transportMode = transportMode;
+    if (previewUrl) {
+      target.previewUrl = previewUrl;
+    }
+    saveDb();
+  }
 }
 
 export async function sendPersonnelLoginEmail(params: {
@@ -128,70 +233,13 @@ export async function sendPersonnelLoginEmail(params: {
     .filter(Boolean)
     .join('\n');
 
-  let transportMode: EmailDispatchRecord['transportMode'] = 'local-preview';
-  let previewUrl: string | undefined;
-
-  if (isSmtpConfigured()) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT || 587),
-        secure: Number(process.env.SMTP_PORT || 587) === 465,
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      });
-      await transporter.sendMail({
-        from: process.env.SMTP_FROM || 'Queuely Registrar Buddy <no-reply@queuely.edu>',
-        to: params.recipientEmail,
-        subject,
-        text: textBody,
-        html: htmlBody,
-      });
-      transportMode = 'smtp';
-    } catch {
-      transportMode = 'local-preview';
-    }
-  } else {
-    const testAccount = await getEtherealAccount();
-    if (testAccount) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: testAccount.smtp.host,
-          port: testAccount.smtp.port,
-          secure: testAccount.smtp.secure,
-          auth: {
-            user: testAccount.user,
-            pass: testAccount.pass,
-          },
-        });
-        const info = await transporter.sendMail({
-          from: process.env.SMTP_FROM || `"Queuely Registrar Buddy" <${testAccount.user}>`,
-          to: params.recipientEmail,
-          subject,
-          text: textBody,
-          html: htmlBody,
-        });
-        transportMode = 'ethereal';
-        const url = nodemailer.getTestMessageUrl(info);
-        if (typeof url === 'string') {
-          previewUrl = url;
-        }
-      } catch {
-        transportMode = 'local-preview';
-      }
-    }
-  }
-
   const record: EmailDispatchRecord = {
     id: createId('mail'),
     recipientEmail: params.recipientEmail,
     recipientName: params.recipientName,
     subject,
     unfamiliarDevice: params.unfamiliarDevice,
-    transportMode,
-    previewUrl,
+    transportMode: isSmtpConfigured() ? 'smtp' : 'local-preview',
     htmlBody,
     sentAt: new Date().toISOString(),
   };
@@ -202,6 +250,15 @@ export async function sendPersonnelLoginEmail(params: {
     db.emailLogs = db.emailLogs.slice(0, 100);
   }
   saveDb();
+
+  // Dispatch external SMTP / Ethereal delivery asynchronously so login responds immediately
+  void deliverEmailInBackground({
+    recordId: record.id,
+    recipientEmail: params.recipientEmail,
+    subject,
+    textBody,
+    htmlBody,
+  });
 
   return record;
 }
@@ -231,6 +288,9 @@ export async function sendPasswordResetEmail(params: {
         host: process.env.SMTP_HOST,
         port: Number(process.env.SMTP_PORT || 587),
         secure: Number(process.env.SMTP_PORT || 587) === 465,
+        connectionTimeout: SMTP_TIMEOUT_MS,
+        greetingTimeout: SMTP_TIMEOUT_MS,
+        socketTimeout: SMTP_TIMEOUT_MS,
         auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
       });
       await transporter.sendMail({
@@ -252,6 +312,9 @@ export async function sendPasswordResetEmail(params: {
           host: testAccount.smtp.host,
           port: testAccount.smtp.port,
           secure: testAccount.smtp.secure,
+          connectionTimeout: SMTP_TIMEOUT_MS,
+          greetingTimeout: SMTP_TIMEOUT_MS,
+          socketTimeout: SMTP_TIMEOUT_MS,
           auth: { user: testAccount.user, pass: testAccount.pass },
         });
         const info = await transporter.sendMail({
